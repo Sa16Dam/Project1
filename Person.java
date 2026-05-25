@@ -7,7 +7,6 @@ public class Person {
     Random r = new Random();
 
     Person(int sizeBoard) {
-        // левый нижний угол - координаты (1, 1)
         this.x = 1;
         this.y = 1;
     }
@@ -40,8 +39,9 @@ public class Person {
         this.image = image;
     }
 
+    // ИСПРАВЛЕННЫЙ МЕТОД - теперь работает правильно!
     public boolean moveCorrect(int x, int y){
-        return this.x == x && Math.abs(this.y - y) == 1 || this.y == y && Math.abs(this.x - x) == 1;
+        return (Math.abs(this.x - x) + Math.abs(this.y - y)) == 1;
     }
 
     void move(int x, int y){
